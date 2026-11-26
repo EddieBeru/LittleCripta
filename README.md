@@ -72,6 +72,20 @@ La aceptación de rendimiento publicada de 003 (cripta mayor, 100 ejecuciones)
 se documenta en `specs/003-resolubilidad/quickstart.md`, con muestras en
 `docs/mediciones/003-resolubilidad-publicada.json`.
 
+### Catacumbas menores (`cripta-02`)
+
+El 26 de noviembre de 2026, la API publicó la salida de la sala 5 hacia la 19
+como cerrada y con llave de bronce. En el regreso, de la 19 a la 5, omitió los
+campos `cerrada` y `llave`. La misma diferencia aparece entre las salas 17 y 18
+con la llave negra. Estos valores se pueden consultar en
+`GET /v1/criptas/cripta-02/salas?pagina=1` con el encabezado `X-Cripta-Client-Id`.
+
+El proyecto interpreta los campos omitidos como puerta abierta y sin llave.
+Al iniciar la partida, exige que ambos sentidos de una puerta coincidan.
+Por eso, aunque `python -m src.main --verificar cripta-02` devuelve `RESOLUBLE`,
+`python -m src.main --jugar --cripta cripta-02` detiene el inicio con el mensaje
+«salidas recíprocas (5, 'E') y (19, 'O') tienen datos contradictorios».
+
 ## Archivos generados
 
 - `partida.bin`: guardado binario v4/v5 con conocimiento, historia e índice por
