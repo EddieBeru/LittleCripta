@@ -74,7 +74,7 @@ se documenta en `specs/003-resolubilidad/quickstart.md`, con muestras en
 
 ### Catacumbas menores (`cripta-02`)
 
-El 26 de noviembre de 2026, la API publicó la salida de la sala 5 hacia la 19
+La API reporta la salida de la sala 5 hacia la 19
 como cerrada y con llave de bronce. En el regreso, de la 19 a la 5, omitió los
 campos `cerrada` y `llave`. La misma diferencia aparece entre las salas 17 y 18
 con la llave negra. Estos valores se pueden consultar en
